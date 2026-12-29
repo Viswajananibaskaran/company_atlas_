@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find Indian company records by name, former name or CIN.">
+<title>Company Atlas | Company search</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="companies-data.js"></script><script defer src="search.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="top-inner"><a class="brand" href="./" aria-label="Company Atlas home"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Company<span>Atlas</span></a><span class="top-note">Company registry <span class="demo">Demo dataset</span></span></div></header>
+<main>
+<section class="hero"><div class="hero-inner"><p class="eyebrow"><span></span> COMPANY DIRECTORY</p><h1>Find the right company.</h1><p class="intro">Search company names, former names or Corporate Identification Numbers — even if you don't know the exact spelling.</p>
+<form id="search-form" role="search"><label class="sr-only" for="query">Company name or CIN</label><div class="searchbox"><span class="search-icon" aria-hidden="true"></span><input id="query" type="search" autocomplete="off" spellcheck="false" placeholder="Enter a company name or CIN" aria-describedby="search-hint"><button id="clear-query" type="button" class="icon-button hidden" aria-label="Clear search">×</button><button type="submit" class="primary">Search</button></div><div id="search-hint" class="examples">Try <button type="button" data-example="Chandka Textiles">Chandka Textiles</button><button type="button" data-example="Everline Foods">Everline Foods</button><button type="button" data-example="U63241UP2023PTC100000">U63241UP2023PTC100000</button></div></form></div></section>
+<div class="workspace">
+<aside class="filters"><div class="filter-title"><h2>Filters</h2><button type="button" class="text-button" id="reset-filters">Reset</button></div><label for="state">State</label><select id="state"><option value="">All states</option></select><label for="status">Company status</label><select id="status"><option value="">All statuses</option></select><div class="filter-foot"><div class="info-icon" aria-hidden="true">i</div><p>Use filters to narrow similar companies by registration state or status.</p></div></aside>
+<section class="results" aria-labelledby="results-heading"><div class="result-heading"><div><h2 id="results-heading">Companies</h2><p id="result-count" aria-live="polite"></p></div><label class="sort-label">Sort by <select id="sort" aria-label="Sort results"><option value="relevance">Best match</option><option value="az">Name A–Z</option><option value="newest">Newest first</option></select></label></div>
+<div id="active-filters" class="active-filters"></div><div id="results"></div><nav id="pagination" class="pagination" aria-label="Results pages"></nav>
+</section>
+</div></main>
+<footer><div><strong>CompanyAtlas</strong><span>Made for the FileSure company search challenge</span></div><p>Fictional records provided for demonstration. Not an official registry.</p></footer>
+<dialog id="detail"><div class="dialog-header"><span class="eyebrow">COMPANY RECORD</span><button id="close-detail" class="icon-button" aria-label="Close company details">×</button></div><div id="detail-content"></div></dialog>
+<noscript>This company search requires JavaScript. Please enable it in your browser.</noscript>
+</body></html>

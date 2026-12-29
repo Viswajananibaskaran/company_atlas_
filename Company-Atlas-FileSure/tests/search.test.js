@@ -1,0 +1,24 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+require('../companies-data.js');
+const {createSearch,normalize,distance}=require('../search.js');
+const data=global.COMPANIES, search=createSearch(data);
+const first=data[0], former=data.find(c=>c.old_name);
+const top=q=>search(q)[0]?.company.company_number;
+const topTierContains=(q,id)=>{const r=search(q);assert.ok(r.some(x=>x.score===r[0].score&&x.company.company_number===id));};
+test('600 unique records from supplied dataset',()=>{assert.equal(data.length,600);assert.equal(new Set(data.map(c=>c.company_number)).size,600);});
+test('empty search lists all records',()=>assert.equal(search('  ').length,600));
+test('exact, case-insensitive current name',()=>topTierContains(first.name.toUpperCase(),first.company_number));
+test('common abbreviations normalize',()=>topTierContains('Chandika Textiles Pvt Ltd',first.company_number));
+test('missing letter in company name',()=>topTierContains('Chandka Textiles',first.company_number));
+test('swapped letters in company name',()=>topTierContains('Chandkia Textiles',first.company_number));
+test('previous name and alias match label',()=>{assert.equal(top(former.old_name),former.company_number);assert.equal(search(former.old_name)[0].matched,'old');});
+test('exact, lower case and formatted CIN',()=>{assert.equal(top(first.company_number.toLowerCase()),first.company_number);assert.equal(top(first.company_number.slice(0,8)+' '+first.company_number.slice(8)),first.company_number);});
+test('partial CIN',()=>assert.equal(top(first.company_number.slice(0,12)),first.company_number));
+test('one wrong character in full CIN',()=>assert.equal(top(first.company_number.slice(0,-1)+'9'),first.company_number));
+test('state filter and status filter applied together',()=>{const r=search('',{state:'Tamil Nadu',status:'Active'});assert.ok(r.length>0);assert.ok(r.every(x=>x.company.state==='Tamil Nadu'&&x.company.status==='Active'));});
+test('search and filters combine',()=>{assert.equal(search(first.name,{state:first.state,status:first.status})[0].company.company_number,first.company_number);assert.ok(!search(first.name,{state:'Tamil Nadu'}).some(r=>r.company.company_number===first.company_number));});
+test('no-match and invalid/very long searches',()=>{assert.equal(search('zzxxqqjjv').length,0);assert.equal(search('!!!').length,0);assert.equal(search('a'.repeat(121)).length,0);});
+test('transposition is a single edit',()=>assert.equal(distance('abcd','abdc'),1));
+
+test('identical names remain separate, linked to distinct CINs',()=>{const r=search(first.name).filter(x=>x.score===100);assert.equal(r.length,3);assert.equal(new Set(r.map(x=>x.company.company_number)).size,3);});
